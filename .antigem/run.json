@@ -1,0 +1,12 @@
+{
+    "version": "1.0",
+    "configurations": [
+        {
+            "name": "تشغيل مخصص",
+            "type": "terminal",
+            "command": "python3 \"${file}\"",
+            "cwd": "${workspaceFolder}",
+            "isDefault": false
+        }
+    ]
+}
