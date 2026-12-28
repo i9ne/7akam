@@ -5006,6 +5006,12 @@
             applyTheme();
             saveSettings();
         }
+        // تحديث الوضع «تلقائي» فوراً عند تغيّر مظهر الجهاز أثناء تشغيل التطبيق
+        if (systemThemeMQ) {
+            const onSystemThemeChange = () => { if (cfgThemeMode === 'auto') applyTheme(); };
+            if (systemThemeMQ.addEventListener) systemThemeMQ.addEventListener('change', onSystemThemeChange);
+            else if (systemThemeMQ.addListener) systemThemeMQ.addListener(onSystemThemeChange);
+        }
         function renderSunsetStars() {
             const container = document.querySelector('.sunset-stars');
             if (!container) return;
