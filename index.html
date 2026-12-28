@@ -3,9 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>منصة الألعاب — TOP 10</title>
+    <title>حكم - 7akam</title>
     <link href="./fonts/fonts.css" rel="stylesheet">
     <style>
+        /* PWA install/launch splash */
+        #pwaSplash{position:fixed;inset:0;z-index:100000;background:#0d1d4f;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease,visibility .45s ease;}
+        #pwaSplash.hide{opacity:0;visibility:hidden;pointer-events:none;}
+        #pwaSplash img{width:min(52vw,220px);height:auto;display:block;object-fit:contain;}
+        @media (prefers-reduced-motion: reduce){#pwaSplash{transition:none;}}
         :root {
             --sky-top: #3c4f86;
             --sky-mid: #5a6298;
@@ -847,7 +852,7 @@
             box-shadow: 0 2px 0 #593807, 0 3px 8px rgba(0, 0, 0, 0.38);
         }
 
-        /* Fullscreen TOP 10 Desert Stage (below header) */
+        /* Fullscreen 7akam Desert Stage (below header) */
         .top10-fs-stage {
             position: relative;
             width: calc(100% + 28px);
@@ -1608,7 +1613,7 @@
             line-height: 1.25;
             max-width: 100%;
         }
-        /* Two side-by-side green boards below the hanging TOP 10 panels */
+        /* Two side-by-side green boards below the hanging 7akam panels */
         .top10-fs-green-boards {
             position: relative;
             z-index: 4;
@@ -1984,7 +1989,7 @@
             box-shadow: 0 3px 0 #593807, 0 6px 12px rgba(0, 0, 0, 0.4);
         }
 
-        /* أنيميشن صعود ناعم وسلس لمحتويات TOP 10 عند بدء الجولة */
+        /* أنيميشن صعود ناعم وسلس لمحتويات حكم - 7akam عند بدء الجولة */
         .top10-fs-stage.is-launching .top10-fs-modes,
         .top10-fs-stage.is-launching .top10-ropes-svg,
         .top10-fs-stage.is-launching .top10-fs-green-boards {
@@ -2624,7 +2629,7 @@
                 repeating-linear-gradient(135deg, rgba(133, 81, 45, 0.22) 0 6px, rgba(54, 29, 13, 0.24) 6px 12px),
                 linear-gradient(180deg, #5c351b 0%, #4b2d1b 60%, #361d0d 100%);
         }
-        /* Empty wooden board anchored on the desert floor inside TOP 10 stage */
+        /* Empty wooden board anchored on the desert floor inside 7akam stage */
         .top10-fs-empty-board {
             position: relative;
             align-self: center;
@@ -2851,7 +2856,7 @@
             box-shadow: 0 2px 0 #593807, 0 4px 10px rgba(0, 0, 0, 0.4);
         }
 
-        /* TOP 10 Stadium Artwork */
+        /* 7akam Stadium Artwork */
         .top10-stadium-art {
             position: relative;
             width: 100%;
@@ -4072,12 +4077,13 @@
         }
     </style>
     <meta name="theme-color" content="#16243d">
-    <meta name="description" content="منصة الألعاب TOP 10 — العب وتحدى أصدقاءك.">
+    <meta name="description" content="حكم - 7akam — العب وتحدى أصدقاءك.">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
 <body>
+    <div id="pwaSplash" aria-hidden="true"><img src="./icons/splash-logo.png" alt=""></div>
     <div class="app">
         <header class="sky-header">
             <div class="sunset-stars"></div>
@@ -4256,8 +4262,8 @@
             </div>
         </section>
 
-        <!-- Fullscreen TOP 10 Desert Stage View (keeps header visible) -->
-        <section class="top10-fs-stage hidden" id="viewTop10Stage" aria-label="واجهة توب 10 الصحراوية">
+        <!-- Fullscreen 7akam Desert Stage View (keeps header visible) -->
+        <section class="top10-fs-stage hidden" id="viewTop10Stage" aria-label="واجهة حكم - 7akam الصحراوية">
             <div class="top10-fs-dunes-fixed" aria-hidden="true">
                 <svg class="top10-fs-dunes-svg" viewBox="0 0 460 760" preserveAspectRatio="none">
                     <defs>
@@ -4450,7 +4456,7 @@
             <div class="top10-fs-modes" id="top10ModesGrid">
                 <button type="button" class="top10-fs-mode-btn top10-fs-hero-board" data-mode="team">
                     <span class="top10-hero-book-btn" id="btnTop10HeroBook" role="button" tabindex="0" aria-label="طريقة اللعب" title="طريقة اللعب" style="position:absolute;top:10px;left:12px;background:none;border:none;padding:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#18181b;z-index:8"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4H7a5 5 0 0 1 5 5v10.5a3.5 3.5 0 0 0-3.5-3.5H4.5A2.5 2.5 0 0 1 2 13.5v-7z"/><path d="M22 6.5A2.5 2.5 0 0 0 19.5 4H17a5 5 0 0 0-5 5v10.5a3.5 3.5 0 0 1 3.5-3.5h4a2.5 2.5 0 0 0 2.5-2.5v-7z"/></svg></span>
-                    <div class="name">TOP 10</div>
+                    <div class="name">حكم - 7akam</div>
                 </button>
             </div>
             <div class="top10-fs-green-boards" id="top10GreenBoards">
@@ -5052,7 +5058,7 @@
             ).join('');
         }
 
-        // نظام الهليكوبترات في صفحة TOP 10 (الحد الأقصى 2 في نفس الوقت)
+        // نظام الهليكوبترات في صفحة حكم - 7akam (الحد الأقصى 2 في نفس الوقت)
         const TOP10_MAX_HELIS = 2;
         let top10HeliTimer = null;
 
@@ -5216,7 +5222,7 @@
         }
 
         const GAMES_REGISTRY = [
-            { id: 'top10', name: 'TOP 10', ready: true, desc: 'أشهر 10 إجابات بـ 20 فئة و600 سؤال' },
+            { id: 'top10', name: 'حكم - 7akam', ready: true, desc: 'أشهر 10 إجابات بـ 20 فئة و600 سؤال' },
             { id: 'family_feud', name: 'فاميلي فيود', ready: false, desc: 'تحدي الفرق وتخمين الإجابات الأكثر شيوعًا' }
         ];
         let top10SceneCount = 0;
@@ -5271,10 +5277,10 @@
             }).join('');
 
             return `
-                <div class="top10-stadium-art" aria-label="توب 10">
+                <div class="top10-stadium-art" aria-label="حكم - 7akam">
                     <div class="t10c-master">
                     ${top10CardSceneHTML()}
-                    <svg class="top10-emblem-svg" viewBox="0 0 320 265" role="img" aria-label="شعار توب 10">
+                    <svg class="top10-emblem-svg" viewBox="0 0 320 265" role="img" aria-label="شعار حكم - 7akam">
                         <defs>
                             <linearGradient id="t10GoldBar" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#fff0b3"/>
@@ -5919,7 +5925,7 @@
             const g = GAMES_REGISTRY.find(x => x.id === gameId);
             if (!g) return;
             if (gameId === 'top10') {
-                showModal('طريقة لعب TOP 10', 'خمن أشهر 10 إجابات للسؤال المطروح!\nكل إجابة صحيحة تمنحك نقاطاً حسب ترتيبها في القائمة، ويمكنك استخدام التلميحات الذكية عند الحاجة.');
+                showModal('طريقة لعب حكم - 7akam', 'خمن أشهر 10 إجابات للسؤال المطروح!\nكل إجابة صحيحة تمنحك نقاطاً حسب ترتيبها في القائمة، ويمكنك استخدام التلميحات الذكية عند الحاجة.');
             } else {
                 showModal(g.name, g.desc + '\nهذه اللعبة قيد التطوير وستتوفر قريبًا.');
             }
@@ -6010,7 +6016,7 @@
                 viewGames: 'الألعاب',
                 viewLearn: 'الإعدادات',
                 viewAccount: 'حسابي',
-                viewTop10Stage: 'TOP 10',
+                viewTop10Stage: 'حكم - 7akam',
                 viewMode: 'اختر النمط',
                 viewReveal: 'طريقة الكشف',
                 viewCategories: 'الفئات'
@@ -6490,7 +6496,7 @@
             const nameEl = heroBoard ? heroBoard.querySelector('.name') : null;
             if (stage) stage.classList.remove('is-question-dropping');
             if (heroBoard) heroBoard.classList.remove('is-question-board');
-            if (nameEl) nameEl.textContent = 'TOP 10';
+            if (nameEl) nameEl.textContent = 'حكم - 7akam';
         }
         function launchRoundWithLiftAnimation(catId) {
             const stage = document.getElementById('viewTop10Stage');
@@ -6896,7 +6902,7 @@
             document.getElementById('btnTopAccount')?.addEventListener('click', () => showView('viewAccount', 'account'));
             document.getElementById('gamesSearchInput')?.addEventListener('input', renderHomeAndLibrary);
 
-            // TOP 10 Stage buttons
+            // 7akam Stage buttons
             document.getElementById('btnTop10Back')?.addEventListener('click', () => {
                 const stage = document.getElementById('viewTop10Stage');
                 const isExitMode = !!(stage && (stage.classList.contains('is-launching') || stage.dataset.launching === '1'));
@@ -7266,6 +7272,14 @@
           });
         });
       }
+      // Splash: show logo on page/app launch, then hide
+      (function(){
+        const splash = document.getElementById('pwaSplash');
+        if (!splash) return;
+        const hide = () => splash.classList.add('hide');
+        window.addEventListener('load', () => setTimeout(hide, 700), { once: true });
+        setTimeout(hide, 2200);
+      })();
     </script>
 </body>
 </html>

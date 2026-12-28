@@ -1,4 +1,4 @@
-const CACHE_NAME = "top10-pwa-v3";
+const CACHE_NAME = "7akam-pwa-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const APP_SHELL = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
+  "./icons/splash-logo.png",
   "./fonts/fonts.css",
   "./fonts/RussoOne-400-cyrillic.woff2",
   "./fonts/RussoOne-400-latin-ext.woff2",

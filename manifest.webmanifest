@@ -1,16 +1,16 @@
 {
   "id": "./",
-  "name": "منصة الألعاب — TOP 10",
-  "short_name": "TOP 10",
-  "description": "منصة الألعاب TOP 10 — العب وتحدى أصدقاءك.",
+  "name": "حكم - 7akam",
+  "short_name": "7akam",
+  "description": "حكم - 7akam — العب وتحدى أصدقاءك.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#16243d",
-  "theme_color": "#16243d",
+  "background_color": "#0d1d4f",
+  "theme_color": "#0d1d4f",
   "categories": [
     "games",
     "entertainment"
