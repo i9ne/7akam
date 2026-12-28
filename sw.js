@@ -1,11 +1,25 @@
-const CACHE_NAME = "top10-pwa-v2";
+const CACHE_NAME = "top10-pwa-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png"
+  "./icons/icon-maskable-512.png",
+  "./fonts/fonts.css",
+  "./fonts/RussoOne-400-cyrillic.woff2",
+  "./fonts/RussoOne-400-latin-ext.woff2",
+  "./fonts/RussoOne-400-latin.woff2",
+  "./fonts/Tajawal-400-arabic.woff2",
+  "./fonts/Tajawal-400-latin.woff2",
+  "./fonts/Tajawal-500-arabic.woff2",
+  "./fonts/Tajawal-500-latin.woff2",
+  "./fonts/Tajawal-700-arabic.woff2",
+  "./fonts/Tajawal-700-latin.woff2",
+  "./fonts/Tajawal-800-arabic.woff2",
+  "./fonts/Tajawal-800-latin.woff2",
+  "./fonts/Tajawal-900-arabic.woff2",
+  "./fonts/Tajawal-900-latin.woff2"
 ];
 
 self.addEventListener("install", event => {
