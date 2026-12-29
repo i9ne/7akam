@@ -1559,13 +1559,15 @@
         }
         .top10-fs-hero-board .name {
             font-family: 'Russo One', 'Tajawal', sans-serif;
-            font-size: clamp(68px, 22vw, 114px);
-            font-weight: 900;
-            letter-spacing: -1px;
+            font-size: clamp(56px, 17vw, 94px);
+            font-weight: 400;
+            letter-spacing: 1px;
+            direction: ltr;
+            white-space: nowrap;
             margin: 0;
-            line-height: 0.92;
+            line-height: 0.95;
             text-align: center;
-            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.55);
+            text-shadow: 0 3px 0 rgba(255, 255, 255, 0.6), 0 5px 8px rgba(24, 24, 27, 0.22);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -2855,6 +2857,100 @@
             transform: translateY(3px);
             box-shadow: 0 2px 0 #593807, 0 4px 10px rgba(0, 0, 0, 0.4);
         }
+        /* زر رفع الصورة: نفس شكل زر موافق بلون أزرق غامق */
+        #uploadBtnInner.btn-gold-3d {
+            min-height: 44px;
+            margin: 0 !important;
+            padding: 10px 14px !important;
+            font-size: 15px !important;
+            border: 2.5px solid #0f1e3d;
+            border-radius: 16px;
+            color: #fff;
+            background: linear-gradient(180deg, #2f5fb8 0%, #1d4b96 58%, #163a78 100%);
+            box-shadow: 0 5px 0 #0a1730, 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 1.5px 0 rgba(255, 255, 255, 0.3);
+            font-family: 'Tajawal', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        #uploadBtnInner.btn-gold-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #0a1730, 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+        /* نافذة قص الصورة الشخصية */
+        #avatarCropModalBg .modal-box { max-height: 92vh; overflow-y: auto; }
+        .crop-stage {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            background: #000;
+            border: 2px solid rgba(148, 163, 184, 0.45);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            touch-action: none;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .crop-stage.is-dragging { cursor: grabbing; }
+        /* الصورة الكاملة خلف الدائرة مع تعتيم أسود 50% */
+        .crop-backdrop {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .crop-backdrop::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .crop-backdrop img {
+            position: absolute;
+            display: block;
+            max-width: none;
+            pointer-events: none;
+        }
+        .crop-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            border: 3px solid #ffffff;
+            background: #000;
+            flex-shrink: 0;
+        }
+        .crop-circle #cropImage {
+            position: absolute;
+            display: block;
+            max-width: none;
+            pointer-events: none;
+            will-change: left, top, width, height;
+        }
+        body.theme-dark .crop-zoom-row span { color: #fff9f2; }
+        .crop-zoom-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 14px 4px 4px;
+        }
+        .crop-zoom-row input[type="range"] {
+            flex: 1;
+            accent-color: #1d4b96;
+            cursor: pointer;
+        }
 
         /* 7akam Stadium Artwork */
         .top10-stadium-art {
@@ -3735,6 +3831,26 @@
             animation-delay: calc(var(--cascade-i, 0) * 42ms + 60ms);
             will-change: transform, opacity;
         }
+        /* تدرّج عناصر نافذة اختيار الصورة من الأعلى إلى الأسفل */
+        #avatarModalBg.is-opening > * > :not(.motion-close-btn) {
+            opacity: 1;
+            animation: none;
+        }
+        #avatarModalBg.is-opening .avatar-picker-grid > *,
+        #avatarModalBg.is-opening .avatar-upload-btn > *,
+        #avatarModalBg.is-opening .modal-actions > * {
+            opacity: 0;
+            animation: modalItemCascadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(var(--cascade-i, 0) * 42ms + 60ms);
+            will-change: transform, opacity;
+        }
+        body.no-animations #avatarModalBg.is-opening .avatar-picker-grid > *,
+        body.no-animations #avatarModalBg.is-opening .avatar-upload-btn > *,
+        body.no-animations #avatarModalBg.is-opening .modal-actions > * {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
         body.no-animations .modal-bg,
         body.no-animations .modal-bg > *,
         body.no-animations .modal-bg.is-opening > * > :not(.motion-close-btn),
@@ -4456,7 +4572,7 @@
             <div class="top10-fs-modes" id="top10ModesGrid">
                 <button type="button" class="top10-fs-mode-btn top10-fs-hero-board" data-mode="team">
                     <span class="top10-hero-book-btn" id="btnTop10HeroBook" role="button" tabindex="0" aria-label="طريقة اللعب" title="طريقة اللعب" style="position:absolute;top:10px;left:12px;background:none;border:none;padding:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#18181b;z-index:8"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4H7a5 5 0 0 1 5 5v10.5a3.5 3.5 0 0 0-3.5-3.5H4.5A2.5 2.5 0 0 1 2 13.5v-7z"/><path d="M22 6.5A2.5 2.5 0 0 0 19.5 4H17a5 5 0 0 0-5 5v10.5a3.5 3.5 0 0 1 3.5-3.5h4a2.5 2.5 0 0 0 2.5-2.5v-7z"/></svg></span>
-                    <div class="name">حكم - 7akam</div>
+                    <div class="name">TOP 10</div>
                 </button>
             </div>
             <div class="top10-fs-green-boards" id="top10GreenBoards">
@@ -4631,10 +4747,42 @@
         <div class="modal-box" onclick="event.stopPropagation()">
             <button type="button" class="motion-close-btn" id="btnCloseAvatarX" aria-label="إغلاق">✕</button>
             <h3>اختيار الصورة الشخصية</h3>
-            <div class="avatar-picker-grid" id="avatarPickerGrid" style="margin-top:10px"></div>
-            <div class="modal-actions">
+            
+            <!-- صور شخصية مسبقة -->
+            <div class="avatar-picker-grid" id="avatarPickerGrid" style="margin-bottom:16px; grid-template-columns: repeat(3, 1fr); gap: 8px;"></div>
+            
+            <!-- زر رفع الصورة (بين الصور والأزرار) -->
+            <div class="avatar-upload-btn" id="avatarUploadBtn" style="width:100%; margin:12px 0; text-align: center;">
+                <button type="button" class="btn-gold-3d" id="uploadBtnInner">رفع صورة من الجهاز</button>
+                <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
+            </div>
+            
+            <div class="modal-actions" id="avatarModalActions">
                 <button type="button" class="btn-gold-3d" id="btnConfirmAvatar">موافق</button>
                 <button type="button" class="btn-pill" id="btnCloseAvatar">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Avatar Crop Modal (بعد اختيار صورة من الجهاز) -->
+    <div class="modal-bg hidden" id="avatarCropModalBg" role="dialog" aria-modal="true" aria-labelledby="avatarCropTitle">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <button type="button" class="motion-close-btn" id="btnCloseAvatarCropX" aria-label="إغلاق">✕</button>
+            <h3 id="avatarCropTitle">قص الصورة الشخصية</h3>
+            <p style="text-align:center; color:var(--muted); font-size:12px; font-weight:700; margin:0 0 12px;">اسحب الصورة لتحديد الجزء المطلوب، واستخدم شريط التكبير</p>
+            <div class="crop-stage" id="cropStage">
+                <div class="crop-backdrop" id="cropBackdrop"><img id="cropBackdropImg" alt="" draggable="false"></div>
+                <div class="crop-circle" id="cropCircle">
+                    <img id="cropImage" alt="معاينة القص" draggable="false">
+                </div>
+            </div>
+            <div class="crop-zoom-row">
+                <span style="font-size:12px; font-weight:700; color:var(--ink);">تكبير</span>
+                <input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1" aria-label="تكبير الصورة">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-gold-3d" id="btnApplyCrop">قص وحفظ</button>
+                <button type="button" class="btn-pill" id="btnCancelCrop">إلغاء</button>
             </div>
         </div>
     </div>
@@ -4943,12 +5091,186 @@
             const grid = document.getElementById('avatarPickerGrid');
             if (!grid) return;
             grid.innerHTML = PROFILE_AVATARS.map(av => `<button type="button" class="avatar-choice ${av.id === pendingAvatarId ? 'active' : ''}" data-avatar-id="${av.id}" title="${av.label}">${createSaudiAvatarSVG(av.id)}</button>`).join('');
-            grid.querySelectorAll('.avatar-choice').forEach(btn => btn.addEventListener('click', () => { pendingAvatarId = btn.dataset.avatarId; renderAvatarPicker(); }));
+            // Event listeners for avatar choices
+            grid.querySelectorAll('.avatar-choice').forEach(btn => {
+                btn.addEventListener('click', () => { 
+                    pendingAvatarId = btn.dataset.avatarId; 
+                    renderAvatarPicker();
+                    syncAccountHud();
+                });
+            });
+            // Position upload button between avatars and action buttons
+            const uploadBtn = document.getElementById('avatarUploadBtn');
+            const modalActions = document.getElementById('avatarModalActions');
+            if (uploadBtn && grid && modalActions) {
+                // إعادة الترتيب فقط إذا لم يكن في مكانه الصحيح (تجنب إعادة تشغيل الأنيميشن)
+                if (uploadBtn.nextElementSibling !== modalActions) {
+                    grid.parentNode.insertBefore(uploadBtn, modalActions);
+                }
+                uploadBtn.style.display = 'block';
+            }
             syncAccountHud();
         }
-        function openAvatarModal() { pendingAvatarId = cfgAvatarId; renderAvatarPicker(); openModalEl(document.getElementById('avatarModalBg')); }
-        function closeAvatarModal() { pendingAvatarId = cfgAvatarId; closeModalEl(document.getElementById('avatarModalBg')); }
-        function confirmAvatarSelection() { cfgAvatarId = pendingAvatarId; syncAccountHud(); saveSettings(); closeAvatarModal(); }
+        function openAvatarModal() { 
+            pendingAvatarId = cfgAvatarId; 
+            renderAvatarPicker(); 
+            openModalEl(document.getElementById('avatarModalBg'));
+            
+            // Reset upload button when opening modal
+            const fileInput = document.getElementById('avatarFileInput');
+            if (fileInput) fileInput.value = '';
+            const preview = document.getElementById('avatarPreview');
+            if (preview) preview.innerHTML = '';
+            const uploadBtn = document.getElementById('avatarUploadBtn');
+            if (uploadBtn) uploadBtn.style.display = 'block';
+        }
+        function closeAvatarModal() { 
+            pendingAvatarId = cfgAvatarId; 
+            closeModalEl(document.getElementById('avatarModalBg'));
+            const uploadBtn = document.getElementById('avatarUploadBtn');
+            if (uploadBtn) uploadBtn.style.display = 'none';
+        }
+        function confirmAvatarSelection() {
+            // الصورة المرفوعة تفتح نافذة القص مباشرة عند اختيارها من المعرض
+            // هنا يتم تأكيد الصور المسبقة فقط
+            cfgAvatarId = pendingAvatarId; 
+            syncAccountHud(); 
+            saveSettings(); 
+            closeAvatarModal(); 
+        }
+
+        // ===== منطق قص الصورة الشخصية (سحب + تكبير + حفظ) =====
+        const cropState = { img: null, size: 280, zoom: 1, x: 0, y: 0, baseScale: 1, dragging: false, startX: 0, startY: 0, origX: 0, origY: 0 };
+
+        function renderCrop() {
+            const imgEl = document.getElementById('cropImage');
+            if (!imgEl || !cropState.img) return;
+            const size = cropState.size;
+            const dispW = cropState.img.naturalWidth * cropState.baseScale * cropState.zoom;
+            const dispH = cropState.img.naturalHeight * cropState.baseScale * cropState.zoom;
+            const maxX = Math.max(0, (dispW - size) / 2);
+            const maxY = Math.max(0, (dispH - size) / 2);
+            cropState.x = Math.min(maxX, Math.max(-maxX, cropState.x));
+            cropState.y = Math.min(maxY, Math.max(-maxY, cropState.y));
+            imgEl.style.width = dispW + 'px';
+            imgEl.style.height = dispH + 'px';
+            imgEl.style.left = ((size - dispW) / 2 + cropState.x) + 'px';
+            imgEl.style.top = ((size - dispH) / 2 + cropState.y) + 'px';
+
+            // مزامنة الصورة الكاملة في الخلفية (الأجزاء خارج الدائرة) مع نفس الموضع والتكبير
+            const stageEl = document.getElementById('cropStage');
+            const backEl = document.getElementById('cropBackdropImg');
+            if (stageEl && backEl) {
+                const stageSize = stageEl.clientWidth;
+                backEl.style.width = dispW + 'px';
+                backEl.style.height = dispH + 'px';
+                backEl.style.left = ((stageSize - dispW) / 2 + cropState.x) + 'px';
+                backEl.style.top = ((stageSize - dispH) / 2 + cropState.y) + 'px';
+            }
+        }
+
+        function openAvatarCropModal(imageSrc) {
+            const imgEl = document.getElementById('cropImage');
+            const backEl = document.getElementById('cropBackdropImg');
+            const zoomInput = document.getElementById('cropZoom');
+            const cropImg = new Image();
+            cropImg.onload = function() {
+                // افتح النافذة أولاً حتى نقيس حجم الدائرة الفعلي بعد ظهورها
+                closeModalEl(document.getElementById('avatarModalBg'));
+                openModalEl(document.getElementById('avatarCropModalBg'));
+                const circleEl = document.getElementById('cropCircle');
+                // clientWidth غير متأثر بأنيميشن فتح النافذة (transform)
+                const measured = circleEl ? circleEl.clientWidth : 0;
+                cropState.size = measured > 40 ? measured : 280;
+                cropState.img = cropImg;
+                cropState.src = imageSrc;
+                cropState.isGif = /^data:image\/gif/i.test(imageSrc);
+                cropState.zoom = 1;
+                cropState.x = 0;
+                cropState.y = 0;
+                // أقصى تصغير: الدائرة مملوءة بالصورة وتلامس حوافها حواف الصورة (لا فراغات)
+                cropState.baseScale = Math.max(cropState.size / cropImg.naturalWidth, cropState.size / cropImg.naturalHeight);
+                if (imgEl) imgEl.src = imageSrc;
+                if (backEl) backEl.src = imageSrc;
+                if (zoomInput) zoomInput.value = '1';
+                renderCrop();
+                // إعادة الضبط بعد انتهاء أنيميشن الفتح لضمان ملء الدائرة بالكامل
+                setTimeout(renderCrop, 360);
+            };
+            cropImg.src = imageSrc;
+        }
+
+        function closeAvatarCropModal(reopenPicker) {
+            closeModalEl(document.getElementById('avatarCropModalBg'));
+            const fileInput = document.getElementById('avatarFileInput');
+            if (fileInput) fileInput.value = '';
+            cropState.img = null;
+            if (reopenPicker) {
+                pendingAvatarId = cfgAvatarId;
+                renderAvatarPicker();
+                openModalEl(document.getElementById('avatarModalBg'));
+            }
+        }
+
+        function applyAvatarCrop() {
+            if (!cropState.img) return;
+            const size = cropState.size;
+
+            // للصور المتحركة GIF: نحفظ الملف الأصلي كما هو (لتبقى الحركة)
+            // ونحفظ إحداثيات القص/Tكبير لتطبيقها عبر CSS عند العرض
+            if (cropState.isGif) {
+                const cropMeta = {
+                    zoom: cropState.zoom,
+                    xPct: (cropState.x / size) * 100,
+                    yPct: (cropState.y / size) * 100
+                };
+                if (saveUploadedAvatar(cropState.src, cropMeta)) {
+                    closeAvatarCropModal(false);
+                    closeAvatarModal();
+                }
+                return;
+            }
+
+            const outSize = 400;
+            const factor = outSize / size;
+            const dispW = cropState.img.naturalWidth * cropState.baseScale * cropState.zoom;
+            const dispH = cropState.img.naturalHeight * cropState.baseScale * cropState.zoom;
+            const canvas = document.createElement('canvas');
+            canvas.width = outSize;
+            canvas.height = outSize;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(
+                cropState.img,
+                ((size - dispW) / 2 + cropState.x) * factor,
+                ((size - dispH) / 2 + cropState.y) * factor,
+                dispW * factor,
+                dispH * factor
+            );
+            const croppedDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+            if (saveUploadedAvatar(croppedDataUrl, null)) {
+                closeAvatarCropModal(false);
+                closeAvatarModal();
+            }
+        }
+
+        function saveUploadedAvatar(dataUrl, cropMeta) {
+            try {
+                localStorage.setItem('uploadedProfileImage', dataUrl);
+                if (cropMeta) localStorage.setItem('uploadedProfileCrop', JSON.stringify(cropMeta));
+                else localStorage.removeItem('uploadedProfileCrop');
+            } catch (e) {
+                showModal('تعذّر حفظ الصورة', 'الصورة كبيرة جداً للمساحة المتاحة على الجهاز. جرّب صورة أصغر حجماً.');
+                return false;
+            }
+            cfgAvatarId = 'uploaded';
+            window.uploadedProfileImageUrl = dataUrl;
+            window.uploadedProfileCrop = cropMeta || null;
+            syncAccountHud();
+            saveSettings();
+            return true;
+        }
         function syncAccountHud() {
             const nameTop = document.getElementById('playerNameTop');
             const nameDisplay = document.getElementById('profileNameDisplay');
@@ -4962,11 +5284,24 @@
             if (coinsTop) coinsTop.textContent = String(safeCoins);
             if (coinsVal) coinsVal.textContent = String(safeCoins);
 
-            const avatarSvg = createSaudiAvatarSVG(cfgAvatarId);
-            const avatarTop = document.getElementById('playerAvatarTop');
-            const avatarHero = document.getElementById('profileAvatarHero');
-            if (avatarTop) avatarTop.innerHTML = avatarSvg;
-            if (avatarHero) avatarHero.innerHTML = avatarSvg;
+            // Handle uploaded profile image (ثابتة أو متحركة GIF مع إعدادات القص)
+            if (cfgAvatarId === 'uploaded' && window.uploadedProfileImageUrl) {
+                const crop = window.uploadedProfileCrop;
+                const transformStyle = crop
+                    ? `transform: translate(${Number(crop.xPct) || 0}%, ${Number(crop.yPct) || 0}%) scale(${Number(crop.zoom) || 1});`
+                    : '';
+                const avatarSvg = `<img src="${window.uploadedProfileImageUrl}" alt="صورة الملف الشخصي" style="width:100%; height:100%; border-radius:50%; object-fit:cover; ${transformStyle}">`;
+                const avatarTop = document.getElementById('playerAvatarTop');
+                const avatarHero = document.getElementById('profileAvatarHero');
+                if (avatarTop) avatarTop.innerHTML = avatarSvg;
+                if (avatarHero) avatarHero.innerHTML = avatarSvg;
+            } else {
+                const avatarSvg = createSaudiAvatarSVG(cfgAvatarId);
+                const avatarTop = document.getElementById('playerAvatarTop');
+                const avatarHero = document.getElementById('profileAvatarHero');
+                if (avatarTop) avatarTop.innerHTML = avatarSvg;
+                if (avatarHero) avatarHero.innerHTML = avatarSvg;
+            }
         }
         function openNameModal() {
             const input = document.getElementById('nameModalInput');
@@ -5664,6 +5999,16 @@
                 if ([0,3,5,7].includes(s.cfgHintsLimit)) cfgHintsLimit = s.cfgHintsLimit;
                 if (['auto','light','dark'].includes(s.cfgThemeMode)) cfgThemeMode = s.cfgThemeMode;
                 if (Array.isArray(s.recentPlayedGameIds)) recentPlayedGameIds = s.recentPlayedGameIds.filter(id => GAMES_REGISTRY.some(g => g.id === id && g.ready));
+                // Restore uploaded profile image if exists
+                const storedImage = localStorage.getItem('uploadedProfileImage');
+                if (storedImage) {
+                    cfgAvatarId = 'uploaded';
+                    // Store the image URL for later use
+                    window.uploadedProfileImageUrl = storedImage;
+                    try {
+                        window.uploadedProfileCrop = JSON.parse(localStorage.getItem('uploadedProfileCrop') || 'null');
+                    } catch (e) { window.uploadedProfileCrop = null; }
+                }
                 if (PROFILE_AVATARS.some(a => a.id === s.cfgAvatarId)) cfgAvatarId = s.cfgAvatarId;
                 if (typeof s.playerCoins === 'number' && !Number.isNaN(s.playerCoins)) playerCoins = s.playerCoins;
                 if (typeof s.playerName === 'string' && s.playerName.trim()) playerName = s.playerName.trim().slice(0, 24);
@@ -5846,6 +6191,27 @@
         function triggerStagger(container) {
             if (!container) return;
             container.classList.remove('page-enter', 'modal-enter');
+            // نافذة اختيار الصورة: تدرّج من الأعلى للأسفل لكل عنصر على حدة
+            if (container.id === 'avatarModalBg') {
+                const box = container.querySelector('.modal-box');
+                if (!box) return;
+                const avatarTargets = [];
+                Array.from(box.children).forEach(child => {
+                    if (child.classList && child.classList.contains('motion-close-btn')) return;
+                    if (child.classList && (child.classList.contains('avatar-picker-grid') || child.classList.contains('avatar-upload-btn') || child.classList.contains('modal-actions'))) {
+                        Array.from(child.children).forEach(item => {
+                            if (item.tagName === 'INPUT' && item.type === 'file') return;
+                            avatarTargets.push(item);
+                        });
+                    } else {
+                        avatarTargets.push(child);
+                    }
+                });
+                avatarTargets.forEach((el, idx) => {
+                    el.style.setProperty('--cascade-i', String(Math.min(idx, 18)));
+                });
+                return;
+            }
             const targets = [];
             container.querySelectorAll(':scope > *').forEach(box => {
                 Array.from(box.children).forEach(child => {
@@ -6496,7 +6862,7 @@
             const nameEl = heroBoard ? heroBoard.querySelector('.name') : null;
             if (stage) stage.classList.remove('is-question-dropping');
             if (heroBoard) heroBoard.classList.remove('is-question-board');
-            if (nameEl) nameEl.textContent = 'حكم - 7akam';
+            if (nameEl) nameEl.textContent = 'TOP 10';
         }
         function launchRoundWithLiftAnimation(catId) {
             const stage = document.getElementById('viewTop10Stage');
@@ -7176,7 +7542,65 @@
             document.getElementById('btnCloseAvatar')?.addEventListener('click', closeAvatarModal);
             document.getElementById('btnCloseAvatarX')?.addEventListener('click', closeAvatarModal);
             document.getElementById('avatarModalBg')?.addEventListener('click', closeAvatarModal);
-
+            // Upload button click to trigger file input
+            document.getElementById('avatarUploadBtn')?.addEventListener('click', () => {
+                document.getElementById('avatarFileInput').click();
+            });
+            // فتح نافذة القص مباشرة بعد اختيار الصورة من المعرض (للصور العادية والمتحركة GIF)
+            document.getElementById('avatarFileInput')?.addEventListener('change', function() {
+                const file = this.files && this.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    openAvatarCropModal(e.target.result);
+                };
+                reader.readAsDataURL(file);
+            });
+            // Crop modal events
+            document.getElementById('btnApplyCrop')?.addEventListener('click', applyAvatarCrop);
+            document.getElementById('btnCancelCrop')?.addEventListener('click', () => closeAvatarCropModal(true));
+            document.getElementById('btnCloseAvatarCropX')?.addEventListener('click', () => closeAvatarCropModal(true));
+            document.getElementById('avatarCropModalBg')?.addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) closeAvatarCropModal(true);
+            });
+            document.getElementById('cropZoom')?.addEventListener('input', (e) => {
+                cropState.zoom = parseFloat(e.target.value) || 1;
+                renderCrop();
+            });
+            // Drag to reposition inside crop circle (mouse + touch via Pointer Events)
+            const cropStage = document.getElementById('cropStage');
+            if (cropStage) {
+                cropStage.addEventListener('pointerdown', (e) => {
+                    if (!cropState.img) return;
+                    cropState.dragging = true;
+                    cropState.startX = e.clientX;
+                    cropState.startY = e.clientY;
+                    cropState.origX = cropState.x;
+                    cropState.origY = cropState.y;
+                    cropStage.classList.add('is-dragging');
+                    cropStage.setPointerCapture(e.pointerId);
+                });
+                cropStage.addEventListener('pointermove', (e) => {
+                    if (!cropState.dragging) return;
+                    cropState.x = cropState.origX + (e.clientX - cropState.startX);
+                    cropState.y = cropState.origY + (e.clientY - cropState.startY);
+                    renderCrop();
+                });
+                const endDrag = () => {
+                    cropState.dragging = false;
+                    cropStage.classList.remove('is-dragging');
+                };
+                cropStage.addEventListener('pointerup', endDrag);
+                cropStage.addEventListener('pointercancel', endDrag);
+                cropStage.addEventListener('wheel', (e) => {
+                    if (!cropState.img) return;
+                    e.preventDefault();
+                    const zoomInput = document.getElementById('cropZoom');
+                    cropState.zoom = Math.min(4, Math.max(1, cropState.zoom + (e.deltaY < 0 ? 0.1 : -0.1)));
+                    if (zoomInput) zoomInput.value = String(cropState.zoom);
+                    renderCrop();
+                }, { passive: false });
+            }
             // Theme & Motion settings
             document.querySelectorAll('.theme-seg-btn').forEach(btn => {
                 btn.addEventListener('click', () => setThemeMode(btn.dataset.theme));
@@ -7214,7 +7638,9 @@
             document.getElementById('resetConfirmModalBg')?.addEventListener('click', () => closeModalEl(document.getElementById('resetConfirmModalBg')));
             document.getElementById('btnConfirmResetAll')?.addEventListener('click', () => {
                 closeModalEl(document.getElementById('resetConfirmModalBg'));
-                try { localStorage.removeItem(SETTINGS_KEY); } catch (e) {}
+                try { localStorage.removeItem(SETTINGS_KEY); localStorage.removeItem('uploadedProfileImage'); localStorage.removeItem('uploadedProfileCrop'); } catch (e) {}
+                window.uploadedProfileImageUrl = null;
+                window.uploadedProfileCrop = null;
                 playerCoins = 0;
                 playerName = 'اللاعب';
                 cfgAvatarId = 'man_white_shmagh';
